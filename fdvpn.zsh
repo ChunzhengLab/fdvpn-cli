@@ -285,13 +285,15 @@ EOF
             ;;
         -h|--help|help)
             echo "用法: fdvpn {start|status|stop}"
-            ;;
-        *)
-            echo "用法: fdvpn {start|status|stop}"
             echo "  fdvpn         查看 VPN 状态 (默认)"
             echo "  fdvpn start   启动 VPN"
             echo "  fdvpn status  查看 VPN 状态"
             echo "  fdvpn stop    停止 VPN"
+            ;;
+        *)
+            print -ru2 -- "未知命令: ${cmd}"
+            print -ru2 -- "运行 fdvpn help 查看用法"
+            return 2
             ;;
     esac
 }
